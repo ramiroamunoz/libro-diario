@@ -1,0 +1,5 @@
+app/config.php
+restablecer.txt
+*.zip
+respaldo-*.sql
+*.csv
