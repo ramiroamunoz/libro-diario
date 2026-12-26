@@ -14,7 +14,7 @@ foreach ($movs as $m) { $lados[$m['tipo']][] = $m; if ($m['tipo'] !== 'traspaso'
 <div class="tira" aria-label="Días de <?= mes_largo($ym) ?>">
 <?php for ($n = 1; $n <= (int)date('t', strtotime($f)); $n++): $dd = $ym . '-' . str_pad((string)$n, 2, '0', STR_PAD_LEFT); $d = $porDia[$dd] ?? ['i' => 0, 'g' => 0];
 $alto = fn($x) => $x > 0 ? max(2, round(34 * $x / $max)) : 0; $t = $dd > hoy() ? 'span' : 'a'; ?>
-<<?= $t ?><?= $t === 'a' ? ' href="' . e(url('hoy', ['f' => $dd])) . '" title="' . e(fecha_corta($dd) . ': entró ' . dinero($d['i']) . ', salió ' . dinero($d['g'])) . '"' : '' ?><?= $dd === $f ? ' aria-current="date"' : '' ?>><span class="ent"><i style="height:<?= $alto($d['i']) ?>px"></i></span><em><?= $n ?></em><span class="sal"><i style="height:<?= $alto($d['g']) ?>px"></i></span></<?= $t ?>>
+<<?= $t ?><?= $t === 'a' ? ' href="' . e(url('hoy', ['f' => $dd])) . '" title="' . e(fecha_corta($dd) . ': entró ' . dinero($d['i']) . ', salió ' . dinero($d['g'])) . '"' : '' ?><?= $dd === $f ? ' aria-current="date"' : '' ?>><small><?= mb_substr(DIAS[(int)date('w', strtotime($dd))], 0, 3) ?></small><span class="ent"><i style="height:<?= $alto($d['i']) ?>px"></i></span><em><?= $n ?></em><span class="sal"><i style="height:<?= $alto($d['g']) ?>px"></i></span></<?= $t ?>>
 <?php endfor ?></div>
 <div class="dia">
 <section class="anotar" aria-label="Anotar movimiento"><?= formulario_movimiento(null, $f) ?></section>

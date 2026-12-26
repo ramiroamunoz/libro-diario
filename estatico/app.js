@@ -34,6 +34,10 @@
     f.elements.tipo.addEventListener('change', a); a();
   });
 
+  // En el teléfono, deja a la vista el día elegido.
+  var tira = $('.tira'), dia = $('.tira [aria-current]');
+  if (dia) tira.scrollLeft = dia.offsetLeft - (tira.clientWidth - dia.offsetWidth) / 2;
+
   var f = $('#f-mov');
   if (f) {
     var moneda = function (s) { var o = s.options[s.selectedIndex]; return o ? o.dataset.moneda : ''; };

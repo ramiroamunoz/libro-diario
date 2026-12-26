@@ -23,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else $malo = 'Tu sesión terminó. Entra de nuevo.';
 }
 ?><!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Entrar, Libro diario</title><meta name="robots" content="noindex">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="estatico/icono-192.png"><link rel="apple-touch-icon" href="estatico/icono-192.png"><link rel="stylesheet" href="estatico/estilo.css?v=5"></head>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="estatico/icono-192.png"><link rel="apple-touch-icon" href="estatico/icono-192.png"><link rel="stylesheet" href="estatico/estilo.css?v=6"></head>
 <body class="puerta"><main><h1>Libro diario</h1>
 <?php if ($malo): ?><p class="aviso mal" role="alert"><?= e($malo) ?></p><?php endif ?>
 <form method="post" action="index.php" class="ficha">

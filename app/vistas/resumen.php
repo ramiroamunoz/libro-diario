@@ -11,13 +11,13 @@ foreach (filas("SELECT DATE_FORMAT(m.fecha,'%Y-%m') ym, $S FROM ld_movimientos m
 $max = 0.01; foreach ($serie as $r) $max = max($max, (float)$r['i'], (float)$r['g']);
 $cu = cuentas(); $ult = filas(SQL_MOV . ' ORDER BY m.fecha DESC, m.id DESC LIMIT 6');
 $deu = []; foreach (filas(SQL_DEUDAS . ' HAVING resta>0') as $d) $deu[$d['sentido']][$d['moneda']] = ($deu[$d['sentido']][$d['moneda']] ?? 0) + $d['resta']; ?>
-<div class="cabeza"><h1>Tu dinero</h1><a class="principal" href="<?= e(url('hoy')) ?>">Anotar movimiento</a></div>
+<div class="cabeza"><h1>Tu dinero</h1><a class="principal anotar-ya" href="<?= e(url('hoy')) ?>">Anotar movimiento</a></div>
 <div class="saldos"><?php foreach (por_moneda($cu) as $mo => $g): ?><section class="moneda"><h2>En <?= MONEDAS[$mo] ?></h2><p class="total-g <?= $g['total'] < 0 ? 'neg' : '' ?>"><?= dinero($g['total'], $mo) ?></p><?= tarjetas($g['cuentas']) ?></section><?php endforeach ?>
 <?php if ($n = equivalente($cu)): ?><p class="nota"><?= e($n) ?></p><?php endif ?></div>
 <?php require __DIR__ . '/_alertas.php' ?>
 <div class="dos inicio"><section><h2>Últimos movimientos</h2><?php if (!$ult): ?><p class="vacio">Todavía no anotaste nada.</p><?php else: ?><ul class="ultimos"><?php foreach ($ult as $m) echo asiento($m, true) ?></ul><p><a href="<?= e(url('registro')) ?>">Ver todo el registro</a></p><?php endif ?></section>
 <section><h2>Por cobrar y por pagar</h2><?php if (!$deu): ?><p class="vacio">No tienes cuentas pendientes con nadie.</p><?php else: ?><dl class="par"><?php foreach (['cobrar' => 'Te deben', 'pagar' => 'Debes'] as $k => $nom) foreach ($deu[$k] ?? [] as $mo => $v): ?><div><dt><?= $nom ?></dt><dd class="<?= $k === 'pagar' ? 'c-gas' : 'c-ing' ?>"><?= dinero($v, $mo) ?></dd></div><?php endforeach ?></dl><p><a href="<?= e(url('pendientes')) ?>">Ver pendientes</a></p><?php endif ?></section></div>
-<div id="mes"><?= str_replace(['<h1>', '</h1>', '" aria-label'], ['<h2>', '</h2>', '#mes" aria-label'], navegar_mes('resumen', $ym, $xa)) ?></div>
+<div id="mes"><?= str_replace(['<h1>', '</h1>', '" aria-label'], ['<h2>', '</h2>', '#mes" aria-label'], navegar_mes('resumen', $ym, $xa)) ?><a class="secundario baja" href="<?= e(url('registro', ['csv' => 1, 'desde' => $ini, 'hasta' => $fin] + $xa)) ?>">Descargar CSV del mes</a></div>
 <nav class="chips-nav" aria-label="Ámbito"><a href="<?= e(url('resumen', ['m' => $ym])) ?>#mes"<?= $amb ? '' : ' aria-current="true"' ?>>Todo</a><?php foreach (ambitos(true) as $a): ?><a href="<?= e(url('resumen', ['m' => $ym, 'ambito' => $a['id']])) ?>#mes"<?= $amb === (int)$a['id'] ? ' aria-current="true"' : '' ?>><?= e($a['nombre']) ?></a><?php endforeach ?></nav>
 <dl class="resultado"><div><dt>Ingresos</dt><dd class="c-ing"><?= dinero($t['i']) ?></dd></div><div><dt>Gastos</dt><dd class="c-gas"><?= dinero($t['g']) ?></dd></div><div class="final"><dt>Resultado</dt><dd><?= dinero($t['i'] - $t['g']) ?></dd></div></dl>
 <div class="dos">

@@ -1,6 +1,7 @@
 <?php require __DIR__ . '/_filtro.php';
 header('Content-Type: text/csv; charset=utf-8');
-header("Content-Disposition: attachment; filename=\"movimientos-$desde-a-$hasta.csv\"");
+$mesEntero = substr($desde, 8) === '01' && $hasta === date('Y-m-t', strtotime($desde));
+header('Content-Disposition: attachment; filename="movimientos-' . ($mesEntero ? substr($desde, 0, 7) : "$desde-a-$hasta") . '.csv"');
 $o = fopen('php://output', 'w'); fwrite($o, "\u{FEFF}");
 $txt = fn($t) => preg_match('/^[=+\-@\t]/', (string)$t) ? "'" . $t : (string)$t; // evita que Excel lo lea como fórmula
 $n = fn($v) => $v === null ? '' : number_format((float)$v, 2, ',', '');

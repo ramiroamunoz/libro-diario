@@ -33,7 +33,7 @@ elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } catch (Aviso $x) { $error = $x->getMessage(); }
 }
 $v = fn($k, $d = '') => e(isset($_POST[$k]) ? post($k) : $d);
-?><!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Instalar Libro diario</title><meta name="robots" content="noindex"><link rel="stylesheet" href="estatico/estilo.css?v=5"></head>
+?><!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Instalar Libro diario</title><meta name="robots" content="noindex"><link rel="stylesheet" href="estatico/estilo.css?v=6"></head>
 <body class="puerta"><main><h1>Instalar Libro diario</h1>
 <?php if ($error): ?><p class="aviso mal" role="alert"><?= e($error) ?></p><?php endif ?>
 <?php if ($manual): ?><p>La carpeta no permite escribir el archivo de configuración. Con el Administrador de archivos de cPanel crea <b>app/config.php</b>, pega este contenido y abre index.php.</p><textarea readonly rows="8"><?= e($manual) ?></textarea>
